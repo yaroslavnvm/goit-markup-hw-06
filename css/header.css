@@ -86,6 +86,9 @@
 .address-link {
   padding-top: 24px;
   padding-bottom: 24px;
+  font-size: 12px;
+  line-height: 1.16667;
+  letter-spacing: 0.04em;
   transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
   transition-property: color;
 }
@@ -131,9 +134,6 @@
   .address-link {
     padding-top: 0;
     padding-bottom: 0;
-    font-size: 12px;
-    line-height: 1.16667;
-    letter-spacing: 0.04em;
   }
 }
 
