@@ -26,11 +26,28 @@
     <link rel="stylesheet" href="./css/main.css" />
   </head>
   <body>
+    <input
+      class="sr-only"
+      type="checkbox"
+      id="mobile-menu-toggle"
+      aria-label="Mobile menu"
+    />
+    <input
+      class="sr-only"
+      type="checkbox"
+      id="modal-toggle"
+      aria-label="Open contact form"
+    />
     <header class="header" id="header">
       <div class="container">
         <a class="logo" href="./index.html"
           ><span class="accent">Web</span>Studio</a
         >
+        <label class="menu-toggle" for="mobile-menu-toggle" aria-hidden="true">
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </label>
         <nav class="main-nav">
           <ul class="main-nav-list">
             <li class="main-nav-item">
@@ -64,7 +81,7 @@
       <section class="hero" id="hero">
         <div class="container">
         <h1 class="hero-title">Effective Solutions for Your Business</h1>
-        <button class="btn btn-order" type="button">Order Service</button>
+        <label class="btn btn-order" for="modal-toggle">Order Service</label>
         </div>
       </section>
 
@@ -313,7 +330,7 @@
         <div class="container">
         <h2 class="portfolio-title section-title">Our Portfolio</h2>
         <ul class="portfolio-list">
-          <li class="portfolio-item">
+          <li class="portfolio-item" tabindex="0">
           <div class="portfolio-up">
             <img
               class="portfolio-img"
@@ -329,7 +346,7 @@
             <p class="portfolio-desc">App</p>
             </div>
           </li>
-          <li class="portfolio-item">
+          <li class="portfolio-item" tabindex="0">
             <div class="portfolio-up">
             <img
               class="portfolio-img"
@@ -345,7 +362,7 @@
             <p class="portfolio-desc">Marketing</p>
             </div>
           </li>
-          <li class="portfolio-item">
+          <li class="portfolio-item" tabindex="0">
             <div class="portfolio-up">
             <img
               class="portfolio-img"
@@ -361,7 +378,7 @@
             <p class="portfolio-desc">App</p>
             </div>
           </li>
-          <li class="portfolio-item">
+          <li class="portfolio-item" tabindex="0">
             <div class="portfolio-up">
             <img
               class="portfolio-img"
@@ -377,7 +394,7 @@
             <p class="portfolio-desc">Marketing</p>
             </div>
           </li>
-          <li class="portfolio-item">
+          <li class="portfolio-item" tabindex="0">
             <div class="portfolio-up">
             <img
               class="portfolio-img"
@@ -393,7 +410,7 @@
             <p class="portfolio-desc">Design</p>
             </div>
           </li>
-          <li class="portfolio-item">
+          <li class="portfolio-item" tabindex="0">
             <div class="portfolio-up">
             <img
               class="portfolio-img"
@@ -436,8 +453,8 @@
     </li>
     <li class="socials-item-footer twitter-icon-footer">
       <a href="" class="socials-link-footer">
-        <svg class="footer-icon" width="24" height="24">
-          <use href="./images/icons.svg#twitter"></use>
+        <svg class="footer-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2" />
         </svg>
       </a>
     </li>
@@ -479,15 +496,86 @@
 </div>
     </footer>
 
+    <div
+      id="mobile-menu"
+      class="mobile-menu"
+    >
+      <label
+        class="mobile-menu-close"
+        for="mobile-menu-toggle"
+        aria-label="Close mobile menu"
+      >
+        <span class="mobile-menu-close-line"></span>
+        <span class="mobile-menu-close-line"></span>
+      </label>
+      <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+        <ul class="mobile-menu-list">
+          <li><a class="mobile-menu-link current" href="#features">Features</a></li>
+          <li><a class="mobile-menu-link" href="#team">Team</a></li>
+          <li><a class="mobile-menu-link" href="#portfolio">Portfolio</a></li>
+        </ul>
+      </nav>
+      <address class="mobile-menu-address">
+        <a class="mobile-menu-phone" href="tel:+110001111111">+11 (000) 111-11-11</a>
+        <a class="mobile-menu-email" href="mailto:info@devstudio.com">info@devstudio.com</a>
+      </address>
+      <ul class="mobile-menu-socials" aria-label="Social media">
+        <li>
+          <a class="mobile-menu-social-link" href="https://www.instagram.com/" aria-label="Instagram">
+            <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
+              <use href="./images/icons.svg#instagram"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu-social-link" href="https://x.com/" aria-label="X">
+            <svg class="mobile-menu-x-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu-social-link" href="https://www.facebook.com/" aria-label="Facebook">
+            <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
+              <use href="./images/icons.svg#facebook"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu-social-link" href="https://www.linkedin.com/" aria-label="LinkedIn">
+            <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
+              <use href="./images/icons.svg#linkedin"></use>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
     <!--Modal Window-->
-    <div class="backdrop is-open" id="modal">
+    <div
+      class="backdrop"
+      id="modal"
+      role="dialog"
+      aria-labelledby="modal-title"
+    >
+      <label
+        class="backdrop-dismiss"
+        for="modal-toggle"
+        aria-label="Close dialog"
+      ></label>
       <div class="modal">
-        <button class="btn-modal" type="button" aria-label="Close modal">
+        <label
+          class="btn-modal"
+          for="modal-toggle"
+          aria-label="Close modal"
+        >
           <svg class="modal-close-icon" width="8" height="8">
             <use href="./images/icons.svg#close"></use>
           </svg>
-        </button>
-        <p class="modal-text">Leave your contacts and we will call you back</p>
+        </label>
+        <p class="modal-text" id="modal-title">
+          Leave your contacts and we will call you back
+        </p>
 
         <form class="modal-form" name="reviews-form">
           <div class="modal-form-field">
