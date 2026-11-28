@@ -16,17 +16,9 @@
     background-color: rgba(46, 47, 66, 0.4);
 }
 
-.backdrop.is-open {
+.backdrop.is-open,
+.backdrop:popover-open {
     display: flex;
-}
-
-#modal-toggle:checked ~ #modal {
-    display: flex;
-}
-
-#modal-toggle:focus-visible ~ main .btn-order {
-    outline: 2px solid #404bbf;
-    outline-offset: 4px;
 }
 
 .modal {
@@ -34,7 +26,7 @@
     z-index: 1;
     border-radius: 4px;
     padding: 72px 24px;
-    max-width: 408px;
+    max-width: 288px;
     min-height: 582px;
     width: 100%;
     box-shadow:
@@ -268,5 +260,11 @@ form .btn[type="submit"]:focus {
         max-height: calc(100dvh - 20px);
         padding: 72px 16px 24px;
         overflow-y: auto;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .modal {
+        max-width: 408px;
     }
 }

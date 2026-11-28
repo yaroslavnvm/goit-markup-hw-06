@@ -24,6 +24,7 @@
 
 .features-desc {
   max-width: none;
+  font-weight: 500;
 }
 
 .features-icons-list {
@@ -74,6 +75,7 @@
 
   .features-desc {
     max-width: 264px;
+    font-weight: 400;
   }
 
   .features-icons-list {

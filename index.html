@@ -26,28 +26,23 @@
     <link rel="stylesheet" href="./css/main.css" />
   </head>
   <body>
-    <input
-      class="sr-only"
-      type="checkbox"
-      id="mobile-menu-toggle"
-      aria-label="Mobile menu"
-    />
-    <input
-      class="sr-only"
-      type="checkbox"
-      id="modal-toggle"
-      aria-label="Open contact form"
-    />
     <header class="header" id="header">
       <div class="container">
         <a class="logo" href="./index.html"
           ><span class="accent">Web</span>Studio</a
         >
-        <label class="menu-toggle" for="mobile-menu-toggle" aria-hidden="true">
-          <span class="menu-toggle-line"></span>
-          <span class="menu-toggle-line"></span>
-          <span class="menu-toggle-line"></span>
-        </label>
+        <button
+          class="menu-toggle"
+          type="button"
+          popovertarget="mobile-menu"
+          popovertargetaction="show"
+          aria-label="Open mobile menu"
+          aria-controls="mobile-menu"
+        >
+          <svg class="menu-toggle-icon" width="24" height="24" aria-hidden="true">
+            <use href="./images/burger.svg#burger-menu"></use>
+          </svg>
+        </button>
         <nav class="main-nav">
           <ul class="main-nav-list">
             <li class="main-nav-item">
@@ -81,7 +76,14 @@
       <section class="hero" id="hero">
         <div class="container">
         <h1 class="hero-title">Effective Solutions for Your Business</h1>
-        <label class="btn btn-order" for="modal-toggle">Order Service</label>
+        <button
+          class="btn btn-order"
+          type="button"
+          popovertarget="modal"
+          popovertargetaction="show"
+        >
+          Order Service
+        </button>
         </div>
       </section>
 
@@ -151,6 +153,7 @@
         <img
           class="team-avatar"
           src="./images/team-1.jpg"
+          srcset="./images/team-1@2x.jpg 2x"
           alt="Mark Guerrero"
           width="264"
         />
@@ -195,6 +198,7 @@
         <img
           class="team-avatar"
           src="./images/team-2.jpg"
+          srcset="./images/team-2@2x.jpg 2x"
           alt="Tom Ford"
           width="264"
         />
@@ -239,6 +243,7 @@
         <img
           class="team-avatar"
           src="./images/team-3.jpg"
+          srcset="./images/team-3@2x.jpg 2x"
           alt="Camila Garcia"
           width="264"
         />
@@ -283,6 +288,7 @@
         <img
           class="team-avatar"
           src="./images/team-4.jpg"
+          srcset="./images/team-4@2x.jpg 2x"
           alt="Daniel Wilson"
           width="264"
         />
@@ -335,6 +341,7 @@
             <img
               class="portfolio-img"
               src="./images/portfolio-1.jpg"
+              srcset="./images/portfolio-1@2x.jpg 2x"
               alt="Banking App"
               width="360"
               height="300"
@@ -351,6 +358,7 @@
             <img
               class="portfolio-img"
               src="./images/portfolio-2.jpg"
+              srcset="./images/portfolio-2@2x.jpg 2x"
               alt="Cashless Payment"
               width="360"
               height="300"
@@ -367,6 +375,7 @@
             <img
               class="portfolio-img"
               src="./images/portfolio-3.jpg"
+              srcset="./images/portfolio-3@2x.jpg 2x"
               alt="Meditation App"
               width="360"
               height="300"
@@ -383,6 +392,7 @@
             <img
               class="portfolio-img"
               src="./images/portfolio-4.jpg"
+              srcset="./images/portfolio-4@2x.jpg 2x"
               alt="Taxi Service"
               width="360"
               height="300"
@@ -399,6 +409,7 @@
             <img
               class="portfolio-img"
               src="./images/portfolio-5.jpg"
+              srcset="./images/portfolio-5@2x.jpg 2x"
               alt="Screen Illustrations"
               width="360"
               height="300"
@@ -415,6 +426,7 @@
             <img
               class="portfolio-img"
               src="./images/portfolio-6.jpg"
+              srcset="./images/portfolio-6@2x.jpg 2x"
               alt="Online Courses"
               width="360"
               height="300"
@@ -499,80 +511,93 @@
     <div
       id="mobile-menu"
       class="mobile-menu"
+      popover="auto"
     >
-      <label
-        class="mobile-menu-close"
-        for="mobile-menu-toggle"
-        aria-label="Close mobile menu"
-      >
-        <span class="mobile-menu-close-line"></span>
-        <span class="mobile-menu-close-line"></span>
-      </label>
-      <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-        <ul class="mobile-menu-list">
-          <li><a class="mobile-menu-link current" href="#features">Features</a></li>
-          <li><a class="mobile-menu-link" href="#team">Team</a></li>
-          <li><a class="mobile-menu-link" href="#portfolio">Portfolio</a></li>
+      <div class="mobile-menu-container">
+        <button
+          class="mobile-menu-close"
+          type="button"
+          popovertarget="mobile-menu"
+          popovertargetaction="hide"
+          aria-label="Close mobile menu"
+        >
+          <svg width="8" height="8" aria-hidden="true">
+            <use href="./images/icons.svg#close"></use>
+          </svg>
+        </button>
+        <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+          <ul class="mobile-menu-list">
+            <li><a class="mobile-menu-link current" href="#features">Features</a></li>
+            <li><a class="mobile-menu-link" href="#team">Team</a></li>
+            <li><a class="mobile-menu-link" href="#portfolio">Portfolio</a></li>
+          </ul>
+        </nav>
+        <address class="mobile-menu-address">
+          <ul class="mobile-menu-address-list">
+            <li><a class="mobile-menu-phone" href="tel:+110001111111">+11 (000) 111-11-11</a></li>
+            <li><a class="mobile-menu-email" href="mailto:info@devstudio.com">info@devstudio.com</a></li>
+          </ul>
+        </address>
+        <ul class="mobile-menu-socials" aria-label="Social media">
+          <li>
+            <a class="mobile-menu-social-link" href="https://www.instagram.com/" aria-label="Instagram">
+              <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
+                <use href="./images/icons.svg#instagram"></use>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-social-link" href="https://x.com/" aria-label="X">
+              <svg class="mobile-menu-x-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-social-link" href="https://www.facebook.com/" aria-label="Facebook">
+              <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
+                <use href="./images/icons.svg#facebook"></use>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-social-link" href="https://www.linkedin.com/" aria-label="LinkedIn">
+              <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
+                <use href="./images/icons.svg#linkedin"></use>
+              </svg>
+            </a>
+          </li>
         </ul>
-      </nav>
-      <address class="mobile-menu-address">
-        <a class="mobile-menu-phone" href="tel:+110001111111">+11 (000) 111-11-11</a>
-        <a class="mobile-menu-email" href="mailto:info@devstudio.com">info@devstudio.com</a>
-      </address>
-      <ul class="mobile-menu-socials" aria-label="Social media">
-        <li>
-          <a class="mobile-menu-social-link" href="https://www.instagram.com/" aria-label="Instagram">
-            <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
-              <use href="./images/icons.svg#instagram"></use>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a class="mobile-menu-social-link" href="https://x.com/" aria-label="X">
-            <svg class="mobile-menu-x-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 4l14 16M19 4L5 20" fill="none" stroke="currentColor" stroke-width="2" />
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a class="mobile-menu-social-link" href="https://www.facebook.com/" aria-label="Facebook">
-            <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
-              <use href="./images/icons.svg#facebook"></use>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a class="mobile-menu-social-link" href="https://www.linkedin.com/" aria-label="LinkedIn">
-            <svg class="mobile-menu-social-icon" width="24" height="24" aria-hidden="true">
-              <use href="./images/icons.svg#linkedin"></use>
-            </svg>
-          </a>
-        </li>
-      </ul>
+      </div>
     </div>
 
     <!--Modal Window-->
     <div
       class="backdrop"
       id="modal"
+      popover="auto"
       role="dialog"
       aria-labelledby="modal-title"
     >
-      <label
+      <button
         class="backdrop-dismiss"
-        for="modal-toggle"
+        type="button"
+        popovertarget="modal"
+        popovertargetaction="hide"
         aria-label="Close dialog"
-      ></label>
+      ></button>
       <div class="modal">
-        <label
+        <button
           class="btn-modal"
-          for="modal-toggle"
+          type="button"
+          popovertarget="modal"
+          popovertargetaction="hide"
           aria-label="Close modal"
         >
           <svg class="modal-close-icon" width="8" height="8">
             <use href="./images/icons.svg#close"></use>
           </svg>
-        </label>
+        </button>
         <p class="modal-text" id="modal-title">
           Leave your contacts and we will call you back
         </p>

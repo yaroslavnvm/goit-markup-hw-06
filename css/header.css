@@ -10,8 +10,7 @@
 
 .logo {
   display: inline-flex;
-  padding-bottom: 24px;
-  padding-top: 24px;
+  padding: 16px 0;
   font-family: 'Raleway', sans-serif;
   font-weight: 700;
   font-size: 18px;
@@ -23,10 +22,8 @@
 
 .menu-toggle {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
   width: 32px;
   height: 32px;
   margin-left: auto;
@@ -37,17 +34,15 @@
   cursor: pointer;
 }
 
-#mobile-menu-toggle:focus-visible ~ .header .menu-toggle {
+.menu-toggle:focus-visible {
   outline: 2px solid #404bbf;
   outline-offset: 4px;
 }
 
-.menu-toggle-line {
+.menu-toggle-icon {
   display: block;
   width: 24px;
-  height: 2px;
-  border-radius: 2px;
-  background-color: currentColor;
+  height: 24px;
 }
 
 .main-nav {
@@ -108,6 +103,11 @@
 }
 
 @media screen and (min-width: 768px) {
+  .logo {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
   .menu-toggle {
     display: none;
   }
